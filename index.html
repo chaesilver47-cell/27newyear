@@ -86,6 +86,8 @@ h1{position:absolute;left:25px;top:224px;width:264px;line-height:0}
 #save{position:absolute;top:826px;left:50%;translate:-50% 0;white-space:nowrap}
 .overlay{position:fixed;inset:0;z-index:100;background:#150f0fee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
 .overlay img{max-height:70svh;max-width:100%;-webkit-touch-callout:default}
+.overlay .btn{zoom:.5}
+.invite .hint{position:absolute;left:10px;top:132px;font:400 10px/15px Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.06em;color:var(--ink);opacity:.7}
 .ghost{background:#ffffff1f;color:var(--paper)}
 
 .star{position:absolute;z-index:5;pointer-events:auto;touch-action:none;fill:var(--star);animation:float ease-in-out infinite alternate}
@@ -124,7 +126,6 @@ h1{position:absolute;left:25px;top:224px;width:264px;line-height:0}
 </main>
 <div class="overlay" id="overlay" role="dialog" aria-label="저장할 이미지" hidden>
   <img id="shot" alt="내가 받은 노래 카드">
-  <p>길게 눌러도 저장돼</p>
   <div><button class="btn" id="download">저장</button> <button class="btn ghost" id="close">닫기</button></div>
 </div>
 
@@ -210,9 +211,11 @@ function reveal(){
     const el = document.createElement(tag);
     el.textContent = text; el.className = cls; card.append(el);
   });
+  card.insertAdjacentHTML("beforeend", '<span class="hint">*LP판을 누르면 노래가 나와요!</span>');
   $("#note").textContent = song.message || NOTE;
   show("s4");
   setPlayer(true);
+  albumArt(song.spotify);
   unfold();
 }
 
@@ -340,6 +343,20 @@ addEventListener("pointerdown", aim);
 })();
 
 // 이미지로 저장 (피그마 좌표를 그대로 2.77배)
+// 앨범 표지 주소를 받아 미리 불러둠. 실패하면 음표 그림으로 대신함
+const covers = {};
+function albumArt(url){
+  if (!url) return Promise.resolve(null);
+  return covers[url] ||= (async () => {
+    try {
+      const r = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`, {signal: AbortSignal.timeout(4000)});
+      const i = new Image(); i.crossOrigin = "anonymous"; i.src = (await r.json()).thumbnail_url;
+      await Promise.race([i.decode(), new Promise((_, no) => setTimeout(no, 4000))]);
+      return i;
+    } catch { delete covers[url]; return null; }
+  })();
+}
+
 async function makeImage(){
   const c = document.createElement("canvas"), x = c.getContext("2d"), S = 1080/390;
   c.width = 1080; c.height = Math.round(806*S); x.scale(S, S);
@@ -366,12 +383,29 @@ async function makeImage(){
   const disc = (cx, cy, r, color) => { x.fillStyle = color; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill(); };
 
   x.save(); x.fillStyle = "#70735b"; x.fillRect(25,602,340,204); x.beginPath(); x.rect(25,602,340,204); x.clip(); x.globalCompositeOperation = "multiply"; cover(env, 25, 602, 340, 204); x.restore();
-  // 저장 이미지에는 영상 칸을 빼고 카드, LP, 쪽지만 배치
+  // 스포티파이 창은 외부 프레임이라 화면을 찍을 수 없어서 같은 자리에 직접 그림
   const who = $(".who").textContent;
+  const photo = await load("photo"), art = await albumArt(song.spotify);
+  await document.fonts.load(`700 16px ${serif}`, all).catch(() => {});
+  sheet(photo,45,190,300,195,3, () => {
+    const box = (px, py, w, h, r, color) => { x.fillStyle = color; x.beginPath(); x.roundRect ? x.roundRect(px,py,w,h,r) : x.rect(px,py,w,h); x.fill(); };
+    const line = (text, py, font, color) => {  // 길면 말줄임
+      x.font = font; x.fillStyle = color; x.textAlign = "left";
+      let t = text; while (t.length > 1 && x.measureText(t === text ? t : t + "…").width > 122) t = t.slice(0,-1);
+      x.fillText(t === text ? t : t + "…", 152, py);
+    };
+    box(10,10,280,175,12,"#282828");
+    if (art) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(22,54,112,112,6) : x.rect(22,54,112,112); x.clip(); x.drawImage(art,22,54,112,112); x.restore(); }
+    else { box(22,54,112,112,6,"#3d3d3d"); write("♪", 78, 127, 48, "sans-serif", "#b3b3b3"); }
+    line(song.title, 76, `700 16px ${serif}`, "#fff");
+    line(song.artist, 98, `400 12px ${serif}`, "#b3b3b3");
+    disc(262,156,17,"#fff"); poly([[257,147],[257,165],[272,156]], "#181818");
+    line("Spotify", 163, "600 11px -apple-system, sans-serif", "#b3b3b3");
+  });
   x.save(); x.shadowColor = "#0007"; x.shadowBlur = 24; x.shadowOffsetY = 12; x.drawImage(hang, 196, 353, 190, 190*160/207); x.restore();
-  disc(195,362,96,"#0a0a0c");
-  x.strokeStyle = "#202025"; for (let r=90; r>40; r-=6) { x.beginPath(); x.arc(195,362,r,0,7); x.stroke(); }
-  disc(195,362,35,"#b30d0d"); disc(195,362,5,"#fff");
+  disc(160,441,79,"#0a0a0c");
+  x.strokeStyle = "#202025"; for (let r=74; r>34; r-=5) { x.beginPath(); x.arc(160,441,r,0,7); x.stroke(); }
+  disc(160,441,29,"#b30d0d"); disc(160,441,4,"#fff");
   sheet(card,31,62,328,156,-5.7, w => {
     const lines = song.pick ? wrap(song.pick, hand, 24, 304) : [], top = (156 - lines.length * 36 - 20) / 2;
     lines.forEach((l, i) => write(l, w/2, top + 26 + i*36, 24, hand, css("--ink")));
