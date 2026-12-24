@@ -127,26 +127,26 @@ h1{position:absolute;left:25px;top:224px;width:264px;line-height:0}
 /* ===== 내용: 한 줄에 한 곡. youtube에는 영상 주소 전체를 붙여넣기. message를 적으면 그 곡만 다른 문구 ===== */
 const NOTE = "각자의 의미로 감사했습니다.\n건강하고 행복한 새해 되세요!";
 const SONGS = [
-  {title:"도킹", artist:"이승윤", youtube:"https://www.youtube.com/watch?v=NUWSDPqVXV4", pick:"같은 노래를 들으면\n노래 안에서 만나는 거래요"},
-  {title:"John", artist:"라쿠나", youtube:"https://www.youtube.com/watch?v=_zbDhUyTxWg", pick:"타오르고 싶을 때 듣는 노래입니다."},
-  {title:"예쁜 나이 25살", artist:"송지은", youtube:"https://www.youtube.com/watch?v=iEfrH7IVZbo", pick:"제가 25살이 됩니다 ^.*"},
+  {title:"도킹", artist:"이승윤", youtube:"https://www.youtube.com/watch?v=NUWSDPqVXV4", spotify:"https://open.spotify.com/track/6o3U4VSdRkB3umd40oRRGj", pick:"같은 노래를 들으면\n노래 안에서 만나는 거래요"},
+  {title:"John", artist:"라쿠나", youtube:"https://www.youtube.com/watch?v=_zbDhUyTxWg", spotify:"https://open.spotify.com/track/042nMkLuJ5XeeZwNMHD2hr", pick:"타오르고 싶을 때 듣는 노래입니다."},
+  {title:"예쁜 나이 25살", artist:"송지은", youtube:"https://www.youtube.com/watch?v=iEfrH7IVZbo", spotify:"https://open.spotify.com/track/1gKpxYNQV2MVLXYINZ2g4q", pick:"제가 25살이 됩니다 ^.*"},
   {title:"허튼 소리", artist:"이승윤", youtube:"https://www.youtube.com/watch?v=rWa6IqI9zZk", pick:"가장 사랑하는 사랑 이야기입니다."},
-  {title:"Up&Up", artist:"Coldplay", youtube:"https://www.youtube.com/watch?v=f9iJFdSEuUs", pick:"위로가 필요할 때 꺼내세요."},
-  {title:"Not Out", artist:"드래곤포니", youtube:"https://www.youtube.com/watch?v=AFEWWnyDgpA", pick:"가장 큰 용기가 필요할 때!"},
+  {title:"Up&Up", artist:"Coldplay", youtube:"https://www.youtube.com/watch?v=f9iJFdSEuUs", spotify:"https://open.spotify.com/track/3AjpuIDiedmQvD5uLiDZ3w", pick:"위로가 필요할 때 꺼내세요."},
+  {title:"Not Out", artist:"드래곤포니", youtube:"https://www.youtube.com/watch?v=AFEWWnyDgpA", spotify:"https://open.spotify.com/track/3vpxOqE2uaaH3lf09soVnA", pick:"가장 큰 용기가 필요할 때!"},
   {title:"아 마음대로 다 된다!", artist:"드래곤포니", youtube:"https://www.youtube.com/watch?v=qcuKFGbiLlo", pick:"마음대로 다 되는 한 해, 축하드립니다!"},
   {title:"길", artist:"극동아시아타이거즈", youtube:"https://www.youtube.com/watch?v=ONMbEsMHt9k", pick:"새로운 시작을 앞둔 이에게"},
-  {title:"Young Man", artist:"혁오 & Sunset Rollercoaster", youtube:"https://www.youtube.com/watch?v=PaZTX35MDfE", pick:"제 새해 첫 곡과 같은 곡에 당첨되셨습니다."},
+  {title:"Young Man", artist:"혁오 & Sunset Rollercoaster", youtube:"https://www.youtube.com/watch?v=PaZTX35MDfE", spotify:"https://open.spotify.com/track/02cOOZKta4qE4Qv9BusfOQ", pick:"제 새해 첫 곡과 같은 곡에 당첨되셨습니다."},
   {title:"Thank You", artist:"페퍼톤스", youtube:"https://www.youtube.com/watch?v=wVZqWMf8tVw", pick:"고맙습니다."},
   {title:"무명성 지구인", artist:"이승윤", youtube:"https://www.youtube.com/watch?v=4iqMuHc7-hA", pick:"어렸을 때 명왕성을 제일 좋아했어요."},
   {title:"바래", artist:"데이식스", youtube:"https://www.youtube.com/watch?v=agNEwhiVj7Y", pick:"새해에는 더 행복합시다~"},
-  {title:"natural", artist:"Young K", youtube:"https://www.youtube.com/watch?v=fCsjUd6h3h8", pick:"이런 사랑 아니면 하기도 싫으신 분"},
+  {title:"natural", artist:"Young K", youtube:"https://www.youtube.com/watch?v=fCsjUd6h3h8", spotify:"https://open.spotify.com/track/41RXNTF8S30oW1mSH6kZ79", pick:"이런 사랑 아니면 하기도 싫으신 분"},
   {title:"미완&반복", artist:"까치산", youtube:"https://www.youtube.com/watch?v=l-fuGuhh0h0", pick:"지금을 사랑하는 방법이 있어요."},
   {title:"청춘", artist:"Tokai", youtube:"https://www.youtube.com/watch?v=5qzbyFjuL7k", pick:"청춘이신 분 춤추셔야 합니다"},
-  {title:"Rooftop", artist:"오월오일", youtube:"https://www.youtube.com/watch?v=RP3DgYjdvAo", pick:"기분 좋아지고 싶을 때 한 방에 ><"},
+  {title:"Rooftop", artist:"오월오일", youtube:"https://www.youtube.com/watch?v=RP3DgYjdvAo", spotify:"https://open.spotify.com/track/1k1INCCsteMCLtxdOHprO4", pick:"기분 좋아지고 싶을 때 한 방에 ><"},
   {title:"적도", artist:"전기뱀장어", youtube:"https://www.youtube.com/watch?v=aph_CA7d_rc", pick:"겨울이 싫을 때 들으면 여름을 느낄 수 있음"},
-  {title:"Dazed & Confused", artist:"글렌체크", youtube:"https://www.youtube.com/watch?v=Zz-Y8z-Zr3E", pick:"면허가 없어서 드라이브하면서 듣지 못하는 게 슬픈 노래"},
+  {title:"Dazed & Confused", artist:"글렌체크", youtube:"https://www.youtube.com/watch?v=Zz-Y8z-Zr3E", spotify:"https://open.spotify.com/track/3jF30QKM7rT2ob0qm5Xbk7", pick:"면허가 없어서 드라이브하면서 듣지 못하는 게 슬픈 노래"},
   {title:"정면돌파", artist:"신인류", youtube:"https://www.youtube.com/watch?v=KJaOcvtBkL4", pick:"뭔가 돌파하고 싶을 때가 있죠\n그게뭐든..."},
-  {title:"Ryudejakeiru", artist:"실리카겔", youtube:"https://www.youtube.com/watch?v=23sM_7PtNvY", pick:"2026년 엔딩크레딧"}
+  {title:"Ryudejakeiru", artist:"실리카겔", youtube:"https://www.youtube.com/watch?v=23sM_7PtNvY", spotify:"https://open.spotify.com/track/0A8rsZXxXzPqLbzLjEscWd", pick:"2026년 엔딩크레딧"}
 ];
 
 const $ = s => document.querySelector(s);
@@ -159,7 +159,7 @@ const fit = () => {
   zoom = Math.min(1, w / 390, Math.max(.74, innerHeight / 860));
   $(".stage").style.zoom = zoom;
   const player = $("#playerBox iframe");
-  if (player) player.style.zoom = 1 / zoom;
+  if (player) song.spotify ? fitSpotify(player) : player.style.zoom = 1 / zoom;
 };
 fit(); addEventListener("resize", fit);
 const show = id => { document.querySelectorAll("section").forEach(e => e.hidden = e.id !== id); scrollTo(0,0); };
@@ -213,18 +213,36 @@ function reveal(){
 
 // 카드가 열리면 사진 자리에 영상을 바로 띄움. 자동재생이 막힌 기기에서는 첫 화면이 보이고 LP나 영상을 누르면 재생
 function setPlayer(play){
-  const box = $("#playerBox"), id = videoId(song.youtube);
+  const box = $("#playerBox"), id = videoId(song.youtube), sp = (song.spotify || "").match(/track\/(\w+)/);
   box.textContent = "";
   $("#lp").classList.toggle("spin", play);
-  if (!id) return;
+  // 사진틀 높이를 플레이어에 맞춤: 스포티파이 152, 유튜브 175
+  box.style.height = sp ? "152px" : "175px";
+  box.parentElement.style.height = sp ? "172px" : "195px";
+  if (!sp && !id) return;
   const f = document.createElement("iframe");
-  f.allow = "autoplay; encrypted-media";
   f.title = song.title;
-  f.style.zoom = 1 / zoom;  // 화면 맞춤 축소가 영상 안쪽에 겹치지 않게
-  f.src = `https://www.youtube.com/embed/${id}?playsinline=1${play ? "&autoplay=1" : ""}`;
+  if (sp) {
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    f.src = `https://open.spotify.com/embed/track/${sp[1]}`;
+    box.style.background = "none";
+    fitSpotify(f);
+  } else {
+    f.allow = "autoplay; encrypted-media";
+    box.style.background = "";
+    f.style.zoom = 1 / zoom;  // 화면 맞춤 축소가 영상 안쪽에 겹치지 않게
+    f.src = `https://www.youtube.com/embed/${id}?playsinline=1${play ? "&autoplay=1" : ""}`;
+  }
   box.append(f);
 }
-$("#lp").onclick = () => setPlayer(!$("#lp").classList.contains("spin"));
+// 스포티파이는 280x152 원래 크기로 그린 뒤 통째로 줄여야 모양이 안 잘림
+function fitSpotify(f){
+  Object.assign(f.style, {zoom: 1 / zoom, width: "280px", height: "152px", transform: `scale(${zoom})`, transformOrigin: "0 0", borderRadius: "12px"});
+}
+$("#lp").onclick = () => {
+  if (song.spotify) $("#lp").classList.toggle("spin");
+  else setPlayer(!$("#lp").classList.contains("spin"));
+};
 
 // 저장 이미지에서도 긴 추천 한마디가 카드 밖으로 나가지 않게 줄바꿈
 function wrap(text, font, size, max){
@@ -307,7 +325,7 @@ async function makeImage(){
   const note = song.message || NOTE;
   const serif = '"Gowun Batang", serif', hand = '"OgRenaissanceSecret", "Gowun Batang", serif';
   const load = async k => { const i = new Image(); i.src = css(`--tex-${k}`).slice(4,-1).replace(/"/g,""); await i.decode(); return i; };
-  const [card, photo, paper, env, back] = await Promise.all(["card","photo","note","env","bg"].map(load));
+  const [card, paper, env, back] = await Promise.all(["card","note","env","bg"].map(load));
   const all = `${song.lyric}${song.title}${song.artist}${note}/`;
   await Promise.all([`400 20px ${serif}`, `700 20px ${serif}`, `400 20px ${hand}`].map(f => document.fonts.load(f, all).catch(() => {})));
 
@@ -326,16 +344,16 @@ async function makeImage(){
   const disc = (cx, cy, r, color) => { x.fillStyle = color; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill(); };
 
   x.save(); x.globalAlpha = .2; x.fillStyle = css("--olive-back"); x.fillRect(25,602,340,204); x.restore();
-  sheet(photo,45,190,300,195,3, () => { x.fillStyle = "#a1a1a1"; x.fillRect(10,10,280,175); });
-  disc(160,441,79,"#0a0a0c");
-  x.strokeStyle = "#202025"; for (let r=74; r>34; r-=5) { x.beginPath(); x.arc(160,441,r,0,7); x.stroke(); }
-  disc(160,441,29,"#b30d0d"); disc(160,441,4,"#fff");
-  sheet(card,29,34,328,156,2, w => {
+  // 저장 이미지에는 영상 칸을 빼고 카드, LP, 쪽지만 배치
+  disc(195,362,96,"#0a0a0c");
+  x.strokeStyle = "#202025"; for (let r=90; r>40; r-=6) { x.beginPath(); x.arc(195,362,r,0,7); x.stroke(); }
+  disc(195,362,35,"#b30d0d"); disc(195,362,5,"#fff");
+  sheet(card,31,72,328,156,2, w => {
     const lines = song.pick ? wrap(song.pick, hand, 19, 290) : [], top = 76 - (lines.length - 1) * 14;
     lines.forEach((l, i) => write(l, w/2, top + i*29, 19, hand, css("--ink")));
     write(`${song.title} / ${song.artist}`, w/2, lines.length > 1 ? 130 : 127, 13, hand, css("--ink"));
   });
-  sheet(paper,32,506,298,182,5, w => note.split("\n").forEach((line,i) => write(line, w/2, 82 + i*30, 23, hand, css("--pen"))));
+  sheet(paper,46,482,298,182,5, w => note.split("\n").forEach((line,i) => write(line, w/2, 82 + i*30, 23, hand, css("--pen"))));
   poly([[25,618],[175,720],[195,726],[215,720],[365,618],[365,806],[25,806]], css("--olive"));
   x.save(); x.clip(); x.globalCompositeOperation = "multiply"; cover(env, 25, 602, 340, 204); x.restore();
   CARD_STARS.filter(([,y]) => y < 780).map(([px,py,d]) => [px+d/2, py+d/2, d/2]).forEach(([cx,cy,r]) =>
